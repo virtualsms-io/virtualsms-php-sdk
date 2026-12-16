@@ -10,8 +10,7 @@ use VirtualSMS\Support\PlatformCountryIds;
  * Rentals (9 in-scope methods). Two tiers, both refund-identical (full
  * refund within 20 min of purchase, before first SMS): full_access (local
  * SIM inventory, any service) and platform (sourced via our global supplier
- * network, one service per number, 24/72/168h durations only). Never name
- * the supplier — "our global supplier network" / "platform tier" only.
+ * network, one service per number, 24/72/168h durations only).
  *
  * release_rental is explicitly out of scope for v2.0.0 (gated on the MCP
  * surface behind an undocumented fee policy) and is intentionally NOT
@@ -39,7 +38,7 @@ trait RentalMethods
         return $this->request('GET', '/api/v1/rentals/available', $query, null, false);
     }
 
-    /** List platform-tier services available in a country with stock + retail price. Public. Explicit field allowlist — never forward an internal supplier field. */
+    /** List platform-tier services available in a country with stock + retail price. Public. Explicit field allowlist: returns only the documented fields. */
     public function rentals_services(string $countryCode, int $durationHours = 24): array
     {
         $res = $this->request('GET', '/api/v1/rentals/services', [

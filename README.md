@@ -186,7 +186,6 @@ Yes. Creating a VirtualSMS account issues an API key immediately, at no cost. Yo
 ```bash
 composer install
 composer test          # PHPUnit smoke tests (get_balance, list_services, get_price)
-sh scripts/check-positioning.sh   # run before committing copy changes
 ```
 
 Live smoke tests require a real key: `VIRTUALSMS_TEST_API_KEY=vsms_xxx composer test`. Without it, the smoke tests skip cleanly (a first checkout with no credentials still passes CI's structural checks).
